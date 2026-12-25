@@ -29,13 +29,13 @@
   ];
 
   const DISTRACTORS = [
-    { name: '青蛙', img: 'assets/distractors/01.png' },
-    { name: '狐狸', img: 'assets/distractors/02.png' },
-    { name: '熊猫', img: 'assets/distractors/03.png' },
-    { name: '浣熊', img: 'assets/distractors/04.png' },
-    { name: '猫咪', img: 'assets/distractors/05.png' },
-    { name: '哈吉米', img: 'assets/distractors/06.png' },
-    { name: '仓鼠', img: 'assets/distractors/07.png' },
+    { name: '青蛙', img: 'assets/distractors/01.webp' },
+    { name: '狐狸', img: 'assets/distractors/02.webp' },
+    { name: '熊猫', img: 'assets/distractors/03.webp' },
+    { name: '浣熊', img: 'assets/distractors/04.webp' },
+    { name: '猫咪', img: 'assets/distractors/05.webp' },
+    { name: '哈吉米', img: 'assets/distractors/06.webp' },
+    { name: '仓鼠', img: 'assets/distractors/07.webp' },
   ];
 
   const pad = (n) => String(n + 1).padStart(2, '0');
@@ -83,7 +83,7 @@
     const s = track.children[i];
     if (s.dataset.loaded) return;
     s.dataset.loaded = '1';
-    s.style.backgroundImage = 'url("assets/explore/' + pad(i) + '.jpg")';
+    s.style.backgroundImage = 'url("assets/explore/' + pad(i) + '.webp")';
   }
 
   function go(i) {
@@ -98,7 +98,7 @@
 
   function openSheet(i) {
     const z = ZODIAC[i];
-    sheetEls.animal.src = 'assets/animals/' + pad(i) + '.png';
+    sheetEls.animal.src = 'assets/animals/' + pad(i) + '.webp';
     sheetEls.name.textContent = z.alias + ' · 星象叙志';
     sheetEls.en.textContent = z.en;
     sheetEls.tag.textContent = z.name + ' · ' + z.wx + ' · ' + z.tag;
@@ -214,7 +214,7 @@
     const zIdx = shuffled(ZODIAC.map((_, i) => i)).slice(0, k).sort((a, b) => a - b);
     const dIdx = shuffled(DISTRACTORS.map((_, i) => i)).slice(0, 12 - k);
     const items = [];
-    zIdx.forEach((i) => items.push({ zi: i, img: 'assets/animals/' + pad(i) + '.png', name: ZODIAC[i].name, color: ZODIAC[i].accent }));
+    zIdx.forEach((i) => items.push({ zi: i, img: 'assets/animals/' + pad(i) + '.webp', name: ZODIAC[i].name, color: ZODIAC[i].accent }));
     dIdx.forEach((i) => items.push({ zi: -1, img: DISTRACTORS[i].img, name: DISTRACTORS[i].name, color: '#c8d6d4' }));
     round = { list: shuffled(items), target: k, zodiacs: zIdx };
     cntTotalEl.textContent = k;
@@ -387,7 +387,7 @@
       const d = document.createElement('div');
       d.className = 'ez';
       d.style.setProperty('--c', ZODIAC[zi].accent);
-      d.innerHTML = '<img src="assets/animals/' + pad(zi) + '.png" alt="' + ZODIAC[zi].name + '">';
+      d.innerHTML = '<img src="assets/animals/' + pad(zi) + '.webp" alt="' + ZODIAC[zi].name + '">';
       wall.appendChild(d);
     });
   }
@@ -445,6 +445,21 @@
       showScreen('explore');
     }
   });
+
+  // 预加载全部素材：首页加载完后在后台拉，滑到哪张都不用等
+  function preloadAll() {
+    for (let i = 0; i < ZODIAC.length; i++) {
+      const img = new Image();
+      img.src = 'assets/explore/' + pad(i) + '.webp';
+    }
+    for (let i = 0; i < ZODIAC.length; i++) {
+      const img = new Image();
+      img.src = 'assets/animals/' + pad(i) + '.webp';
+    }
+    DISTRACTORS.forEach((d) => { const img = new Image(); img.src = d.img; });
+    const ding = new Image(); ding.src = 'assets/ding.webp';
+  }
+  window.addEventListener('load', preloadAll);
 
   // 初始
   go(0);
