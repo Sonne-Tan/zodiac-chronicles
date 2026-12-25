@@ -1,6 +1,46 @@
 (function () {
   'use strict';
 
+  // 图片 CDN：木疙瘩素材库（国内访问快）；异常时回退本地 assets/
+  const ASSET = {
+    'cover/cover.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec3d0c604c14004489b.webp',
+    'explore/01.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebd031722796c078e03.webp',
+    'explore/02.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebd7b06e2751c0f10c9.webp',
+    'explore/03.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebd6f3749f382002172.webp',
+    'explore/04.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebd0e42843af10f1237.webp',
+    'explore/05.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebdf774ae95010ac5fc.webp',
+    'explore/06.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebdc8cb8fbce90d213a.webp',
+    'explore/07.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebd13555c455e00442d.webp',
+    'explore/08.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebdb909eb584b02dddd.webp',
+    'explore/09.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebdfec98851c90fbda3.webp',
+    'explore/10.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebd3356ddb7620dcd85.webp',
+    'explore/11.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ebd73b0b9d38409ffca.webp',
+    'explore/12.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec36d6f93ff2708ea50.webp',
+    'animals/01.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec39d1973f09d08a840.webp',
+    'animals/02.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec323ee3275eb010053.webp',
+    'animals/03.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec3dbadf7804d04f491.webp',
+    'animals/04.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec39b194a2d710b3e03.webp',
+    'animals/05.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec3064f9b59c804c3ba.webp',
+    'animals/06.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec3a3b5dfb2b00eb4f2.webp',
+    'animals/07.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec3feb9f3ff310c3a64.webp',
+    'animals/08.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec397ad05c76400413e.webp',
+    'animals/09.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec39feb68faac05e677.webp',
+    'animals/10.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec9af0cbe990d0b034a.webp',
+    'animals/11.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec9cadf5c97c2099dcb.webp',
+    'animals/12.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec9e5f12fbee50e1183.webp',
+    'distractors/01.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec92ca93b7e71080652.webp',
+    'distractors/02.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec9e9e17a2c5d08ee01.webp',
+    'distractors/03.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec9d3255a960e0d8d08.webp',
+    'distractors/04.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec9103247cae60b50d4.webp',
+    'distractors/05.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec97c860acbff0d0d3a.webp',
+    'distractors/06.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec96f696266510a91b5.webp',
+    'distractors/07.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec994021d7552021c72.webp',
+    'ding/ding.webp': 'https://www.mugeda.com/c/user/data/6b2e596365aeda074b0aa419/6b2e5ec904b1eb3ed1086986.webp',
+  };
+  function asset(kind, name) {
+    return ASSET[kind + '/' + name] || ('assets/' + kind + '/' + name);
+  }
+
   const ZODIAC = [
     { name: '子鼠', alias: '灵鼠', wx: '水', accent: '#3ecbff', en: 'The Rat & Star Chronicles', tag: '机敏 · 好奇',
       desc: '灵鼠机敏而好奇，眼睛总盯着别人忽略的角落。它靠观察与巧思先人一步，是十二灵肖里的探路者。' },
@@ -29,16 +69,17 @@
   ];
 
   const DISTRACTORS = [
-    { name: '青蛙', img: 'assets/distractors/01.webp' },
-    { name: '狐狸', img: 'assets/distractors/02.webp' },
-    { name: '熊猫', img: 'assets/distractors/03.webp' },
-    { name: '浣熊', img: 'assets/distractors/04.webp' },
-    { name: '猫咪', img: 'assets/distractors/05.webp' },
-    { name: '哈吉米', img: 'assets/distractors/06.webp' },
-    { name: '仓鼠', img: 'assets/distractors/07.webp' },
+    { name: '青蛙', img: asset('distractors', '01.webp') },
+    { name: '狐狸', img: asset('distractors', '02.webp') },
+    { name: '熊猫', img: asset('distractors', '03.webp') },
+    { name: '浣熊', img: asset('distractors', '04.webp') },
+    { name: '猫咪', img: asset('distractors', '05.webp') },
+    { name: '哈吉米', img: asset('distractors', '06.webp') },
+    { name: '仓鼠', img: asset('distractors', '07.webp') },
   ];
 
   const pad = (n) => String(n + 1).padStart(2, '0');
+
 
   // ---------- 屏幕切换 ----------
   const screens = {
@@ -83,7 +124,7 @@
     const s = track.children[i];
     if (s.dataset.loaded) return;
     s.dataset.loaded = '1';
-    s.style.backgroundImage = 'url("assets/explore/' + pad(i) + '.webp")';
+    s.style.backgroundImage = 'url("' + asset('explore', pad(i) + '.webp') + '")';
   }
 
   function go(i) {
@@ -98,7 +139,7 @@
 
   function openSheet(i) {
     const z = ZODIAC[i];
-    sheetEls.animal.src = 'assets/animals/' + pad(i) + '.webp';
+    sheetEls.animal.src = asset('animals', pad(i) + '.webp');
     sheetEls.name.textContent = z.alias + ' · 星象叙志';
     sheetEls.en.textContent = z.en;
     sheetEls.tag.textContent = z.name + ' · ' + z.wx + ' · ' + z.tag;
@@ -214,7 +255,7 @@
     const zIdx = shuffled(ZODIAC.map((_, i) => i)).slice(0, k).sort((a, b) => a - b);
     const dIdx = shuffled(DISTRACTORS.map((_, i) => i)).slice(0, 12 - k);
     const items = [];
-    zIdx.forEach((i) => items.push({ zi: i, img: 'assets/animals/' + pad(i) + '.webp', name: ZODIAC[i].name, color: ZODIAC[i].accent }));
+    zIdx.forEach((i) => items.push({ zi: i, img: asset('animals', pad(i) + '.webp'), name: ZODIAC[i].name, color: ZODIAC[i].accent }));
     dIdx.forEach((i) => items.push({ zi: -1, img: DISTRACTORS[i].img, name: DISTRACTORS[i].name, color: '#c8d6d4' }));
     round = { list: shuffled(items), target: k, zodiacs: zIdx };
     cntTotalEl.textContent = k;
@@ -387,7 +428,7 @@
       const d = document.createElement('div');
       d.className = 'ez';
       d.style.setProperty('--c', ZODIAC[zi].accent);
-      d.innerHTML = '<img src="assets/animals/' + pad(zi) + '.webp" alt="' + ZODIAC[zi].name + '">';
+      d.innerHTML = '<img src="' + asset('animals', pad(zi) + '.webp') + '" alt="' + ZODIAC[zi].name + '">';
       wall.appendChild(d);
     });
   }
@@ -450,14 +491,14 @@
   function preloadAll() {
     for (let i = 0; i < ZODIAC.length; i++) {
       const img = new Image();
-      img.src = 'assets/explore/' + pad(i) + '.webp';
+      img.src = asset('explore', pad(i) + '.webp');
     }
     for (let i = 0; i < ZODIAC.length; i++) {
       const img = new Image();
-      img.src = 'assets/animals/' + pad(i) + '.webp';
+      img.src = asset('animals', pad(i) + '.webp');
     }
     DISTRACTORS.forEach((d) => { const img = new Image(); img.src = d.img; });
-    const ding = new Image(); ding.src = 'assets/ding.webp';
+    const ding = new Image(); ding.src = asset('ding', 'ding.webp');
   }
   window.addEventListener('load', preloadAll);
 
