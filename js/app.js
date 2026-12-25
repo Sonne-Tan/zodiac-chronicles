@@ -1,10 +1,6 @@
 (function () {
   'use strict';
 
-  // 组员署名（尾页）：改这一行即可
-  const CREW = '谭阳 等';
-  document.getElementById('crew-line').textContent = '小组成员：' + CREW;
-
   const ZODIAC = [
     { name: '子鼠', alias: '灵鼠', wx: '水', accent: '#3ecbff', en: 'The Rat & Star Chronicles', tag: '机敏 · 好奇',
       desc: '灵鼠机敏而好奇，眼睛总盯着别人忽略的角落。它靠观察与巧思先人一步，是十二灵肖里的探路者。' },
@@ -196,6 +192,12 @@
   let selected = null;
   let drag = null;
   let round = { list: [], target: 0, zodiacs: [] };
+  // 本局成绩
+  let wrongCount = 0;
+  let quizWrongs = 0;
+  let quizSolved = false;
+  let quizFirstTry = false;
+  let roundStart = 0;
 
   function shuffled(arr) {
     const a = arr.slice();
@@ -239,6 +241,7 @@
   function wrongDrop(id) {
     const tk = round.list[id];
     if (!tk) return;
+    wrongCount++;
     const el = tokenEl(id);
     if (el) {
       el.classList.remove('shake');
@@ -343,7 +346,10 @@
   // 小问答
   Array.prototype.forEach.call(document.querySelectorAll('.opt'), (btn) => {
     btn.addEventListener('click', () => {
+      if (quizSolved) return;
       if (btn.dataset.opt === 'B') {
+        quizSolved = true;
+        quizFirstTry = quizWrongs === 0;
         btn.classList.add('correct');
         Array.prototype.forEach.call(document.querySelectorAll('.opt'), (b) => {
           if (b !== btn) b.classList.add('dim');
@@ -351,18 +357,51 @@
         feedback.textContent = '答对了！牛 · ISTJ，踏实稳重、守规则。';
         quizNext.classList.add('show');
       } else {
+        quizWrongs++;
         btn.classList.add('wrong');
         feedback.textContent = '再想一想，牛的特质是？';
         setTimeout(() => btn.classList.remove('wrong'), 600);
       }
     });
   });
-  quizNext.addEventListener('click', () => { showScreen('end'); });
+
+  function formatTime(ms) {
+    const s = Math.max(0, Math.round(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  function renderEnd() {
+    document.getElementById('stat-count').textContent = collected.size;
+    document.getElementById('stat-time').textContent = formatTime(Date.now() - roundStart);
+    document.getElementById('stat-wrong').textContent = wrongCount;
+    let title = '星象行者';
+    if (wrongCount === 0 && quizFirstTry) title = '星象宗师';
+    else if (wrongCount <= 2) title = '星象达人';
+    document.getElementById('end-title').textContent = title;
+    const qEl = document.getElementById('end-quiz');
+    if (quizFirstTry) qEl.textContent = '星盘问答 · 一次答对';
+    else if (quizWrongs > 0) qEl.textContent = '星盘问答 · 错 ' + quizWrongs + ' 次后答对';
+    else qEl.textContent = '星盘问答 · 已答对';
+    const wall = document.getElementById('end-zodiacs');
+    wall.innerHTML = '';
+    round.zodiacs.forEach((zi) => {
+      const d = document.createElement('div');
+      d.className = 'ez';
+      d.style.setProperty('--c', ZODIAC[zi].accent);
+      d.innerHTML = '<img src="assets/animals/' + pad(zi) + '.png" alt="' + ZODIAC[zi].name + '">';
+      wall.appendChild(d);
+    });
+  }
+  quizNext.addEventListener('click', () => { renderEnd(); showScreen('end'); });
 
   function resetGame() {
     collected = new Set();
     selected = null;
     drag = null;
+    wrongCount = 0;
+    quizWrongs = 0;
+    quizSolved = false;
+    quizFirstTry = false;
+    roundStart = Date.now();
     newRound();
     cntEl.textContent = '0';
     quiz.classList.remove('show');
