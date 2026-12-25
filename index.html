@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>十二灵肖 · 星象叙志</title>
+<meta name="description" content="十二生肖心智图 × 十二生肖试炼，一整个互动 H5 作品">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="phone">
+
+  <!-- 首页 -->
+  <section class="screen home active" id="screen-home">
+    <div class="home-bg"></div>
+    <div class="home-shade"></div>
+    <div class="home-content">
+      <div class="home-kicker">十二生肖 · 心智图 · 互动 H5</div>
+      <div class="home-name">探索你的星象性格</div>
+      <button class="start-btn" id="btn-start">开启星象之旅</button>
+      <div class="home-hint">轻触启程，先解密你的生肖</div>
+    </div>
+  </section>
+
+  <!-- 探索页 -->
+  <section class="screen explore" id="screen-explore">
+    <div class="explore-track" id="explore-track"></div>
+
+    <div class="explore-ui">
+      <div class="explore-count" id="explore-count">01 / 12</div>
+      <div class="explore-dots" id="explore-dots"></div>
+      <div class="explore-hint" id="explore-hint">轻点灵肖 · 查看星象解读</div>
+      <button class="enter-game-btn" id="btn-enter-game">踏入十二生肖试炼 →</button>
+      <div class="explore-swipe">上滑下一肖</div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <img class="sheet-animal" id="sheet-animal" src="assets/animals/01.png" alt="">
+          <div class="sheet-title-wrap">
+            <div class="sheet-name" id="sheet-name">子鼠</div>
+            <div class="sheet-en" id="sheet-en">The Rat &amp; Star Chronicles</div>
+            <div class="sheet-tag" id="sheet-tag">机敏 · 好奇</div>
+          </div>
+          <button class="sheet-close" id="sheet-close" aria-label="关闭">✕</button>
+        </div>
+        <p class="sheet-text" id="sheet-text"></p>
+        <button class="sheet-next" id="sheet-next">下一肖 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小游戏 -->
+  <section class="screen game" id="screen-game">
+    <div class="game-bg"></div>
+    <div class="game-shade"></div>
+    <div class="game-inner">
+      <header class="game-head">
+        <h2>十二生肖试炼</h2>
+        <p>把十二灵肖拖入青铜鼎，唤醒星盘</p>
+        <div class="game-counter">已归位 <b id="cnt">0</b> / 12</div>
+      </header>
+
+      <div class="ding-zone" id="ding-zone">
+        <img src="assets/ding.png" alt="青铜鼎" id="ding-img">
+        <div class="ding-ring"></div>
+      </div>
+
+      <div class="tray" id="tray"></div>
+      <div class="game-tip">拖动生肖进鼎 · 或点选后点鼎</div>
+    </div>
+
+    <div class="overlay" id="quiz">
+      <div class="quiz-card">
+        <div class="quiz-kicker">星盘小问答</div>
+        <p class="quiz-q">属牛的 ISTJ，最贴合二者共同特质的是？</p>
+        <div class="quiz-opts">
+          <button class="opt" data-opt="A">A. 随性爱冒险</button>
+          <button class="opt" data-opt="B">B. 踏实稳重、守规则</button>
+          <button class="opt" data-opt="C">C. 情绪化爱幻想</button>
+          <button class="opt" data-opt="D">D. 三分钟热度</button>
+        </div>
+        <p class="quiz-feedback" id="quiz-feedback"></p>
+        <button class="quiz-next" id="quiz-next">查看星象结语 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 尾页 -->
+  <section class="screen end" id="screen-end">
+    <div class="end-bg"></div>
+    <div class="end-shade"></div>
+    <div class="end-content">
+      <div class="end-kicker">恭喜你完成了小游戏</div>
+      <h2 class="end-title">十二灵肖 · 星象叙志</h2>
+      <div class="end-en">The Zodiac &amp; Personality Chronicles</div>
+      <p class="end-text">星盘已圆，十二灵肖各归其位。<br>你的性格，藏在哪一肖里？</p>
+      <div class="end-crew">
+        <div>小组作业 · 互动 H5</div>
+        <div>探索：十二生肖心智图　试炼：十二生肖小游戏</div>
+        <div id="crew-line">小组成员：谭阳 等</div>
+      </div>
+      <div class="end-btns">
+        <button id="btn-again">再玩一次</button>
+        <button id="btn-home">回到首页</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
