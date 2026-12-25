@@ -502,6 +502,12 @@
   }
   window.addEventListener('load', preloadAll);
 
+  // 封面图走 JS 设置：CSS url() 请求带 Referer 会被木疙瘩 CDN 拦（404/ORB）
+  ['.home-bg', '.game-bg', '.end-bg'].forEach((sel) => {
+    const el = document.querySelector(sel);
+    if (el) el.style.backgroundImage = 'url("' + asset('cover', 'cover.webp') + '")';
+  });
+
   // 初始
   go(0);
 })();
