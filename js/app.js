@@ -6,29 +6,29 @@
   document.getElementById('crew-line').textContent = '小组成员：' + CREW;
 
   const ZODIAC = [
-    { name: '子鼠', alias: '灵鼠', wx: '水', accent: '#7fb6d9', en: 'The Rat & Star Chronicles', tag: '机敏 · 好奇',
+    { name: '子鼠', alias: '灵鼠', wx: '水', accent: '#3ecbff', en: 'The Rat & Star Chronicles', tag: '机敏 · 好奇',
       desc: '灵鼠机敏而好奇，眼睛总盯着别人忽略的角落。它靠观察与巧思先人一步，是十二灵肖里的探路者。' },
-    { name: '丑牛', alias: '灵牛', wx: '土', accent: '#c9a26b', en: 'The Ox & Star Chronicles', tag: '踏实 · 守规',
+    { name: '丑牛', alias: '灵牛', wx: '土', accent: '#ffb300', en: 'The Ox & Star Chronicles', tag: '踏实 · 守规',
       desc: '灵牛踏实稳重，认准的路一走到底。它守着规则却不呆板，是值得托付的实干派。' },
-    { name: '寅虎', alias: '灵虎', wx: '木', accent: '#86b98a', en: 'The Tiger & Star Chronicles', tag: '热情 · 果敢',
+    { name: '寅虎', alias: '灵虎', wx: '木', accent: '#2ee06a', en: 'The Tiger & Star Chronicles', tag: '热情 · 果敢',
       desc: '灵虎外放而率真，行动全凭一股热忱。它敢闯敢拼，是天生的行动派。' },
-    { name: '卯兔', alias: '灵兔', wx: '木', accent: '#8fbfa8', en: 'The Rabbit & Star Chronicles', tag: '温柔 · 细腻',
+    { name: '卯兔', alias: '灵兔', wx: '木', accent: '#4be3b0', en: 'The Rabbit & Star Chronicles', tag: '温柔 · 细腻',
       desc: '灵兔温和敏锐，心思细腻。它在意身边的情绪，也最容易在安静里攒出创造力。' },
-    { name: '辰龙', alias: '灵龙', wx: '土', accent: '#d1b06a', en: 'The Dragon & Star Chronicles', tag: '气场 · 开创',
+    { name: '辰龙', alias: '灵龙', wx: '土', accent: '#ffcf3d', en: 'The Dragon & Star Chronicles', tag: '气场 · 开创',
       desc: '灵龙自带气场，目光放在更大的局上。它擅长统筹与开创，认准目标是天生的领路人。' },
-    { name: '巳蛇', alias: '灵蛇', wx: '火', accent: '#d07a63', en: 'The Snake & Star Chronicles', tag: '冷静 · 深思',
+    { name: '巳蛇', alias: '灵蛇', wx: '火', accent: '#ff7a45', en: 'The Snake & Star Chronicles', tag: '冷静 · 深思',
       desc: '灵蛇沉静警觉，习惯先看懂再出手。它外表疏离，内心冷静而有主见。' },
-    { name: '午马', alias: '灵马', wx: '火', accent: '#e08a72', en: 'The Horse & Star Chronicles', tag: '自由 · 洒脱',
+    { name: '午马', alias: '灵马', wx: '火', accent: '#ff5252', en: 'The Horse & Star Chronicles', tag: '自由 · 洒脱',
       desc: '灵马自由洒脱，热爱奔跑与远方。它热情坦荡，到哪里都能把气氛带起来。' },
-    { name: '未羊', alias: '灵羊', wx: '土', accent: '#c9b076', en: 'The Goat & Star Chronicles', tag: '温润 · 重情',
+    { name: '未羊', alias: '灵羊', wx: '土', accent: '#ffd166', en: 'The Goat & Star Chronicles', tag: '温润 · 重情',
       desc: '灵羊温润善良，重情义。它不抢风头，却总能稳稳接住身边人的情绪。' },
-    { name: '申猴', alias: '灵猴', wx: '金', accent: '#d9d2c0', en: 'The Monkey & Star Chronicles', tag: '灵动 · 巧思',
+    { name: '申猴', alias: '灵猴', wx: '金', accent: '#ffe066', en: 'The Monkey & Star Chronicles', tag: '灵动 · 巧思',
       desc: '灵猴机灵跳脱，脑洞不断。它擅长变通，遇到难题总能绕出一条新路。' },
-    { name: '酉鸡', alias: '灵鸡', wx: '金', accent: '#e6c48a', en: 'The Rooster & Star Chronicles', tag: '勤勉 · 细致',
+    { name: '酉鸡', alias: '灵鸡', wx: '金', accent: '#ffc61a', en: 'The Rooster & Star Chronicles', tag: '勤勉 · 细致',
       desc: '灵鸡勤勉认真，对自己有要求。它做事有章法，爱把细节做到周全。' },
-    { name: '戌狗', alias: '灵狗', wx: '土', accent: '#b58a5f', en: 'The Dog & Star Chronicles', tag: '赤诚 · 可靠',
+    { name: '戌狗', alias: '灵狗', wx: '土', accent: '#ff9e4a', en: 'The Dog & Star Chronicles', tag: '赤诚 · 可靠',
       desc: '灵狗赤诚可靠，最看重承诺。它愿意守护，也总能让人安心。' },
-    { name: '亥猪', alias: '灵猪', wx: '水', accent: '#8aa9d6', en: 'The Pig & Star Chronicles', tag: '乐观 · 通透',
+    { name: '亥猪', alias: '灵猪', wx: '水', accent: '#6aa8ff', en: 'The Pig & Star Chronicles', tag: '乐观 · 通透',
       desc: '灵猪憨厚乐观，懂得享受当下。它看似慢半拍，其实心里自有通透。' },
   ];
 
@@ -58,7 +58,6 @@
   // ---------- 探索页 ----------
   const explore = screens.explore;
   const track = document.getElementById('explore-track');
-  const countEl = document.getElementById('explore-count');
   const dotsEl = document.getElementById('explore-dots');
   const sheet = document.getElementById('sheet');
   const sheetEls = {
@@ -94,7 +93,6 @@
   function go(i) {
     cur = Math.max(0, Math.min(ZODIAC.length - 1, i));
     track.style.transform = 'translateY(' + (-cur * 100) + '%)';
-    countEl.textContent = pad(cur) + ' / 12';
     Array.prototype.forEach.call(dotsEl.children, (d, k) => d.classList.toggle('on', k === cur));
     explore.classList.toggle('last', cur === ZODIAC.length - 1);
     explore.style.setProperty('--z-accent', ZODIAC[cur].accent);
@@ -190,21 +188,14 @@
   const progEl = document.getElementById('game-progress');
   const dingZone = document.getElementById('ding-zone');
   const cntEl = document.getElementById('cnt');
+  const cntTotalEl = document.getElementById('cnt-total');
   const quiz = document.getElementById('quiz');
   const feedback = document.getElementById('quiz-feedback');
   const quizNext = document.getElementById('quiz-next');
   let collected = new Set();
   let selected = null;
   let drag = null;
-
-  const TOKENS = [];
-  ZODIAC.forEach((z, i) => {
-    TOKENS.push({ zi: i, img: 'assets/animals/' + pad(i) + '.png', name: z.name, color: z.accent });
-  });
-  DISTRACTORS.forEach((d, k) => {
-    TOKENS.push({ zi: -1, img: d.img, name: d.name, color: '#9fb2b3' });
-  });
-  ZODIAC.forEach(() => progEl.appendChild(document.createElement('i')));
+  let round = { list: [], target: 0, zodiacs: [] };
 
   function shuffled(arr) {
     const a = arr.slice();
@@ -214,20 +205,39 @@
     }
     return a;
   }
+
+  // 每轮 12 张牌：随机挑 5–7 只生肖，其余用干扰动物补足
+  function newRound() {
+    const k = 5 + Math.floor(Math.random() * 3);
+    const zIdx = shuffled(ZODIAC.map((_, i) => i)).slice(0, k).sort((a, b) => a - b);
+    const dIdx = shuffled(DISTRACTORS.map((_, i) => i)).slice(0, 12 - k);
+    const items = [];
+    zIdx.forEach((i) => items.push({ zi: i, img: 'assets/animals/' + pad(i) + '.png', name: ZODIAC[i].name, color: ZODIAC[i].accent }));
+    dIdx.forEach((i) => items.push({ zi: -1, img: DISTRACTORS[i].img, name: DISTRACTORS[i].name, color: '#c8d6d4' }));
+    round = { list: shuffled(items), target: k, zodiacs: zIdx };
+    cntTotalEl.textContent = k;
+    Array.prototype.slice.call(progEl.children).forEach((c) => c.remove());
+    zIdx.forEach((i) => {
+      const d = document.createElement('i');
+      d.dataset.zi = i;
+      d.style.setProperty('--c', ZODIAC[i].accent);
+      progEl.appendChild(d);
+    });
+  }
   function renderTray() {
     Array.prototype.slice.call(tray.children).forEach((c) => c.remove());
-    shuffled(TOKENS.map((_, i) => i)).forEach((id) => {
-      const tk = TOKENS[id];
+    round.list.forEach((tk, id) => {
       const t = document.createElement('div');
       t.className = 'token' + (tk.zi < 0 ? ' distractor' : '');
       t.dataset.id = id;
+      t.style.setProperty('--c', tk.color);
       t.innerHTML = '<div class="token-pic"><img src="' + tk.img + '" alt="' + tk.name + '"></div><span style="color:' + tk.color + '">' + tk.name + '</span>';
       tray.appendChild(t);
     });
   }
   let toastTimer = null;
   function wrongDrop(id) {
-    const tk = TOKENS[id];
+    const tk = round.list[id];
     if (!tk) return;
     const el = tokenEl(id);
     if (el) {
@@ -246,11 +256,13 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
     }
   }
+  newRound();
   renderTray();
 
   function tokenEl(id) { return tray.querySelector('.token[data-id="' + id + '"]'); }
   function selectToken(id) {
-    if (collected.has(id)) return;
+    const tk = round.list[id];
+    if (!tk || (tk.zi >= 0 && collected.has(tk.zi))) return;
     selected = (selected === id) ? null : id;
     Array.prototype.forEach.call(tray.children, (t) => {
       t.classList.toggle('selected', +t.dataset.id === selected);
@@ -263,7 +275,7 @@
            e.clientY > r.top - padPx && e.clientY < r.bottom + padPx;
   }
   function collect(id) {
-    const tk = TOKENS[id];
+    const tk = round.list[id];
     if (!tk || tk.zi < 0) { wrongDrop(id); return; }
     const zi = tk.zi;
     if (collected.has(zi)) return;
@@ -273,11 +285,11 @@
     el.classList.add('done');
     if (selected === id) selected = null;
     cntEl.textContent = collected.size;
-    Array.prototype.forEach.call(progEl.children, (d, k) => d.classList.toggle('on', collected.has(k)));
+    Array.prototype.forEach.call(progEl.children, (d) => d.classList.toggle('on', collected.has(+d.dataset.zi)));
     dingZone.classList.remove('pulse');
     void dingZone.offsetWidth;
     dingZone.classList.add('pulse');
-    if (collected.size >= ZODIAC.length) {
+    if (collected.size >= round.target) {
       setTimeout(() => { quiz.classList.add('show'); }, 850);
     }
   }
@@ -351,8 +363,8 @@
     collected = new Set();
     selected = null;
     drag = null;
+    newRound();
     cntEl.textContent = '0';
-    Array.prototype.forEach.call(progEl.children, (d) => d.classList.remove('on'));
     quiz.classList.remove('show');
     quizNext.classList.remove('show');
     feedback.textContent = '';
