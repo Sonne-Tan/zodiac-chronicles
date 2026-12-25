@@ -90,6 +90,10 @@
   };
   function showScreen(name) {
     Object.keys(screens).forEach((k) => screens[k].classList.toggle('active', k === name));
+    if (name === 'explore') {
+      loadSlide(cur);
+      loadSlide(cur + 1);
+    }
   }
 
   // ---------- 探索页 ----------
@@ -122,8 +126,7 @@
   function loadSlide(i) {
     if (i < 0 || i >= ZODIAC.length) return;
     const s = track.children[i];
-    if (s.dataset.loaded) return;
-    s.dataset.loaded = '1';
+    // 不靠 dataset.loaded 短路：屏隐藏时浏览器可能没真正加载，滑到可见时必须重设
     s.style.backgroundImage = 'url("' + asset('explore', pad(i) + '.webp') + '")';
   }
 
