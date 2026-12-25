@@ -317,6 +317,24 @@
     closeSheet();
     showScreen('home');
   });
+  document.getElementById('btn-explore-home').addEventListener('click', () => {
+    closeSheet();
+    go(0);
+    showScreen('home');
+  });
+  document.getElementById('btn-game-back').addEventListener('click', () => {
+    quiz.classList.remove('show');
+    showScreen('explore');
+  });
+  document.getElementById('btn-end-explore').addEventListener('click', () => {
+    showScreen('explore');
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && screens.game.classList.contains('active')) {
+      quiz.classList.remove('show');
+      showScreen('explore');
+    }
+  });
 
   // 初始
   go(0);
