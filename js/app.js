@@ -32,6 +32,16 @@
       desc: '灵猪憨厚乐观，懂得享受当下。它看似慢半拍，其实心里自有通透。' },
   ];
 
+  const DISTRACTORS = [
+    { name: '青蛙', img: 'assets/distractors/01.png' },
+    { name: '狐狸', img: 'assets/distractors/02.png' },
+    { name: '熊猫', img: 'assets/distractors/03.png' },
+    { name: '浣熊', img: 'assets/distractors/04.png' },
+    { name: '猫咪', img: 'assets/distractors/05.png' },
+    { name: '哈吉米', img: 'assets/distractors/06.png' },
+    { name: '仓鼠', img: 'assets/distractors/07.png' },
+  ];
+
   const pad = (n) => String(n + 1).padStart(2, '0');
 
   // ---------- 屏幕切换 ----------
@@ -187,14 +197,56 @@
   let selected = null;
   let drag = null;
 
+  const TOKENS = [];
   ZODIAC.forEach((z, i) => {
-    const t = document.createElement('div');
-    t.className = 'token';
-    t.dataset.id = i;
-    t.innerHTML = '<div class="token-pic"><img src="assets/animals/' + pad(i) + '.png" alt="' + z.alias + '"></div><span>' + z.name + '</span>';
-    tray.appendChild(t);
-    progEl.appendChild(document.createElement('i'));
+    TOKENS.push({ zi: i, img: 'assets/animals/' + pad(i) + '.png', name: z.name, color: z.accent });
   });
+  DISTRACTORS.forEach((d, k) => {
+    TOKENS.push({ zi: -1, img: d.img, name: d.name, color: '#9fb2b3' });
+  });
+  ZODIAC.forEach(() => progEl.appendChild(document.createElement('i')));
+
+  function shuffled(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function renderTray() {
+    Array.prototype.slice.call(tray.children).forEach((c) => c.remove());
+    shuffled(TOKENS.map((_, i) => i)).forEach((id) => {
+      const tk = TOKENS[id];
+      const t = document.createElement('div');
+      t.className = 'token' + (tk.zi < 0 ? ' distractor' : '');
+      t.dataset.id = id;
+      t.innerHTML = '<div class="token-pic"><img src="' + tk.img + '" alt="' + tk.name + '"></div><span style="color:' + tk.color + '">' + tk.name + '</span>';
+      tray.appendChild(t);
+    });
+  }
+  let toastTimer = null;
+  function wrongDrop(id) {
+    const tk = TOKENS[id];
+    if (!tk) return;
+    const el = tokenEl(id);
+    if (el) {
+      el.classList.remove('shake');
+      void el.offsetWidth;
+      el.classList.add('shake');
+      setTimeout(() => el.classList.remove('shake'), 450);
+    }
+    if (selected === id) selected = null;
+    if (el) el.classList.remove('selected');
+    const toast = document.getElementById('game-toast');
+    if (toast) {
+      toast.textContent = '「' + tk.name + '」不是十二生肖，再想想';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+    }
+  }
+  renderTray();
 
   function tokenEl(id) { return tray.querySelector('.token[data-id="' + id + '"]'); }
   function selectToken(id) {
@@ -211,8 +263,11 @@
            e.clientY > r.top - padPx && e.clientY < r.bottom + padPx;
   }
   function collect(id) {
-    if (collected.has(id)) return;
-    collected.add(id);
+    const tk = TOKENS[id];
+    if (!tk || tk.zi < 0) { wrongDrop(id); return; }
+    const zi = tk.zi;
+    if (collected.has(zi)) return;
+    collected.add(zi);
     const el = tokenEl(id);
     el.classList.remove('selected');
     el.classList.add('done');
@@ -301,10 +356,9 @@
     quiz.classList.remove('show');
     quizNext.classList.remove('show');
     feedback.textContent = '';
-    Array.prototype.forEach.call(tray.children, (t) => {
-      t.classList.remove('done', 'selected', 'dragging');
-      t.style.transform = '';
-    });
+    renderTray();
+    const toast = document.getElementById('game-toast');
+    if (toast) toast.classList.remove('show');
     dingZone.classList.remove('over', 'pulse');
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), (b) => {
       b.classList.remove('correct', 'wrong', 'dim');
