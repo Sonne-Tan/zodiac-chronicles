@@ -66,16 +66,20 @@
     const s = document.createElement('section');
     s.className = 'explore-slide';
     s.style.top = (i * 100) + '%';
-    s.style.backgroundImage = 'url("assets/explore/' + pad(i) + '.jpg")';
     track.appendChild(s);
 
     const dot = document.createElement('i');
     dotsEl.appendChild(dot);
-
-    // 预加载
-    const img = new Image();
-    img.src = 'assets/explore/' + pad(i) + '.jpg';
   });
+
+  // 按需加载页图：先只拉当前页与下一页
+  function loadSlide(i) {
+    if (i < 0 || i >= ZODIAC.length) return;
+    const s = track.children[i];
+    if (s.dataset.loaded) return;
+    s.dataset.loaded = '1';
+    s.style.backgroundImage = 'url("assets/explore/' + pad(i) + '.jpg")';
+  }
 
   function go(i) {
     cur = Math.max(0, Math.min(ZODIAC.length - 1, i));
@@ -83,6 +87,8 @@
     countEl.textContent = pad(cur) + ' / 12';
     Array.prototype.forEach.call(dotsEl.children, (d, k) => d.classList.toggle('on', k === cur));
     explore.classList.toggle('last', cur === ZODIAC.length - 1);
+    loadSlide(cur);
+    loadSlide(cur + 1);
   }
 
   function openSheet(i) {
